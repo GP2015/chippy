@@ -1,8 +1,8 @@
 use alloc::{string::String, vec::Vec};
-use log::error;
 use serde::Deserialize;
 use serde_with::serde_as;
 use std::fs;
+use tracing::error;
 use winit::keyboard::{Key, SmolStr};
 
 const CONFIG_FILE_PATH: &str = "config.toml";

@@ -1,9 +1,9 @@
 use crate::config::RAMConfig;
 use alloc::{boxed::Box, string::String, sync::Arc, vec, vec::Vec};
 use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use log::error;
 use parking_lot::Mutex;
 use std::fs;
+use tracing::error;
 
 pub const STACK_SIZE: usize = 16;
 pub const PROGRAM_START_ADDRESS: u16 = 0x200;

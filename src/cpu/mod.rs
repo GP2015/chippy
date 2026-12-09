@@ -11,8 +11,8 @@ use crate::{
 };
 use alloc::{boxed::Box, sync::Arc};
 use core::sync::atomic::{AtomicBool, Ordering};
-use log::error;
 use parking_lot::{Mutex, MutexGuard};
+use tracing::error;
 
 pub struct Cpu {
     pub active: Arc<AtomicBool>,

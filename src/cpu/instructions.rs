@@ -1,5 +1,5 @@
 use crate::cpu::Cpu;
-use log::error;
+use tracing::error;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct Opcode {

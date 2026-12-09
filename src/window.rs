@@ -5,8 +5,8 @@ use core::{
     num::NonZeroU32,
     sync::atomic::{AtomicBool, Ordering},
 };
-use log::error;
 use softbuffer::{Buffer, Context, Surface};
+use tracing::error;
 use winit::{
     application::ApplicationHandler,
     dpi::PhysicalSize,

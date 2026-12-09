@@ -23,8 +23,9 @@ use crate::{
 use alloc::{string::String, sync::Arc};
 use clap::Parser;
 use core::sync::atomic::{AtomicBool, Ordering};
-use log::{error, info};
 use std::thread;
+use tracing::{error, info, level_filters::LevelFilter};
+use tracing_subscriber::{EnvFilter, fmt, layer::SubscriberExt, util::SubscriberInitExt};
 use winit::event_loop::{ControlFlow, EventLoop};
 
 #[derive(Clone, Debug, Eq, Hash, Parser, PartialEq)]
@@ -44,8 +45,19 @@ struct Components {
     input_manager: Arc<InputManager>,
 }
 
+fn init_logging() {
+    let filter = EnvFilter::builder()
+        .with_default_directive(LevelFilter::INFO.into())
+        .from_env_lossy();
+
+    tracing_subscriber::registry()
+        .with(fmt::layer())
+        .with(filter)
+        .init();
+}
+
 fn main() {
-    env_logger::init();
+    init_logging();
 
     info!("Starting emulator...");
 

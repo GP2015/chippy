@@ -4,11 +4,11 @@ use crate::{
 };
 use alloc::sync::Arc;
 use core::sync::atomic::{AtomicBool, AtomicU8, Ordering};
-use log::error;
 use rodio::{
     DeviceSinkBuilder, MixerDeviceSink, Player,
     source::{SawtoothWave, SineWave, SquareWave, TriangleWave},
 };
+use tracing::error;
 
 #[derive(Debug)]
 pub struct DelayTimer {

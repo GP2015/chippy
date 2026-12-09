@@ -1,6 +1,6 @@
 use core::time::Duration;
-use log::error;
 use std::{thread, time::Instant};
+use tracing::error;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct Limiter {
