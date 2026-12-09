@@ -17,6 +17,9 @@ serde_with = "3.25.0"
 softbuffer = "0.4.8"
 toml = "1.2.3"
 tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.23", features = [
+    "env-filter",
+    "parking_lot",
+] }
 winit = { version = "0.30.13", features = ["serde"] }
 winit_input_helper = "0.17.0"
