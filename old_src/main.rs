@@ -24,7 +24,7 @@ use alloc::{string::String, sync::Arc};
 use clap::Parser;
 use core::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
-use tracing::{error, info, level_filters::LevelFilter};
+use tracing::{error, level_filters::LevelFilter};
 use tracing_subscriber::{EnvFilter, fmt, layer::SubscriberExt, util::SubscriberInitExt};
 use winit::event_loop::{ControlFlow, EventLoop};
 
@@ -59,12 +59,9 @@ fn init_logging() {
 fn main() {
     init_logging();
 
-    info!("Starting emulator...");
-
     let args = Args::parse();
 
     let Some(comps) = create_components() else {
-        info!("Stopping emulator...");
         return;
     };
 
@@ -107,8 +104,6 @@ fn main() {
     for handle in handles {
         handle.join().unwrap();
     }
-
-    info!("Stopping emulator...");
 }
 
 fn create_components() -> Option<Components> {
