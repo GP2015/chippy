@@ -7,7 +7,7 @@ const HEAP_SIZE: u16 = 0x1000;
 
 pub const PROGRAM_ADDRESS: u16 = 0x200;
 
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct Ram {
     config: RamConfig,
     heap: [u8; HEAP_SIZE as usize],

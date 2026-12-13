@@ -1,6 +1,6 @@
 use derive_more::{Deref, DerefMut};
 
-#[derive(Clone, Debug, Deref, DerefMut, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Deref, DerefMut, Eq, Hash, PartialEq)]
 pub struct Timer(pub u8);
 
 impl Timer {

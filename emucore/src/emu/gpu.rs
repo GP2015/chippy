@@ -1,43 +1,20 @@
-use crate::config::GPUConfig;
+use crate::config::GpuConfig;
 use alloc::{boxed::Box, vec};
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
 pub struct Gpu {
-    config: GPUConfig,
+    config: GpuConfig,
     framebuffer: Box<[bool]>,
 }
 
 impl Gpu {
-    pub fn new(config: GPUConfig) -> Self {
+    pub fn new(config: GpuConfig) -> Self {
         let framebuffer_size = config.horizontal_resolution * config.vertical_resolution;
 
         Self {
             config,
             framebuffer: vec![false; framebuffer_size as usize].into_boxed_slice(),
         }
-    }
-
-    pub const fn resolution(&self) -> (u32, u32) {
-        (
-            self.config.horizontal_resolution,
-            self.config.vertical_resolution,
-        )
-    }
-
-    pub const fn active_color(&self) -> u32 {
-        self.config.pixel_color_when_active
-    }
-
-    pub const fn inactive_color(&self) -> u32 {
-        self.config.pixel_color_when_inactive
-    }
-
-    pub const fn border_color(&self) -> u32 {
-        self.config.screen_border_color
-    }
-
-    pub fn framebuffer(&self) -> &[bool] {
-        &self.framebuffer
     }
 
     pub fn clear_framebuffer(&mut self) {

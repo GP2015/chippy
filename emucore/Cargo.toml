@@ -12,4 +12,3 @@ derive_more.workspace = true
 fastrand.workspace = true
 serde.workspace = true
 serde_with.workspace = true
-toml.workspace = true
