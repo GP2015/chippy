@@ -1,20 +1,21 @@
-use crate::config::GpuConfig;
-use alloc::{boxed::Box, vec};
+use crate::{FRAMEBUFFER_SIZE, HOR_RES, VER_RES, cfg::GpuConfig};
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
 pub struct Gpu {
-    config: GpuConfig,
-    framebuffer: Box<[bool]>,
+    cfg: GpuConfig,
+    framebuffer: [bool; FRAMEBUFFER_SIZE],
 }
 
 impl Gpu {
-    pub fn new(config: GpuConfig) -> Self {
-        let framebuffer_size = config.horizontal_resolution * config.vertical_resolution;
-
+    pub const fn new(cfg: GpuConfig) -> Self {
         Self {
-            config,
-            framebuffer: vec![false; framebuffer_size as usize].into_boxed_slice(),
+            cfg,
+            framebuffer: [false; FRAMEBUFFER_SIZE],
         }
+    }
+
+    pub const fn framebuffer(&self) -> &[bool; FRAMEBUFFER_SIZE] {
+        &self.framebuffer
     }
 
     pub fn clear_framebuffer(&mut self) {
@@ -22,17 +23,13 @@ impl Gpu {
     }
 
     pub fn draw_sprite(&mut self, sprite: &[u8], x_pos: u8, y_pos: u8) -> bool {
-        assert!(sprite.len() < 16);
-
         let mut x_pos = u32::from(x_pos);
         let mut y_pos = u32::from(y_pos);
 
-        if self.config.wrap_sprite_positions {
-            x_pos %= self.config.horizontal_resolution;
-            y_pos %= self.config.vertical_resolution;
-        } else if x_pos >= self.config.horizontal_resolution
-            || y_pos >= self.config.vertical_resolution
-        {
+        if self.cfg.wrap_sprite_positions {
+            x_pos %= HOR_RES;
+            y_pos %= VER_RES;
+        } else if x_pos >= HOR_RES || y_pos >= VER_RES {
             return false;
         }
 
@@ -67,21 +64,21 @@ impl Gpu {
         collided
     }
 
-    fn draw_pixel(&mut self, mut x_pos: u32, mut y_pos: u32) -> Option<bool> {
-        let width = self.config.horizontal_resolution;
-        let height = self.config.vertical_resolution;
+    const fn draw_pixel(&mut self, mut x_pos: u32, mut y_pos: u32) -> Option<bool> {
+        let width = HOR_RES;
+        let height = VER_RES;
 
-        if self.config.wrap_sprite_pixels {
+        if self.cfg.wrap_sprite_pixels {
             x_pos %= width;
             y_pos %= height;
         } else if x_pos >= width || y_pos >= height {
             return None;
         }
 
-        let index = y_pos * width + x_pos;
+        let index = (y_pos * width + x_pos) as usize;
 
-        let collision = self.framebuffer[index as usize];
-        self.framebuffer[index as usize] ^= true;
+        let collision = self.framebuffer[index];
+        self.framebuffer[index] ^= true;
         Some(collision)
     }
 }

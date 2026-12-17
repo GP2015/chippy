@@ -2,21 +2,19 @@
 extern crate alloc;
 extern crate std;
 
+mod app;
+mod cfg;
+
+use crate::{app::App, cfg::Config};
 use alloc::string::String;
+use anyhow::{Result, anyhow, bail};
 use clap::Parser;
 use emucore::Emulator;
 use mimalloc::MiMalloc;
-use std::fs;
-use tracing::{error, subscriber};
-use tracing_subscriber::FmtSubscriber;
-use winit::{
-    application::ApplicationHandler,
-    event::WindowEvent,
-    event_loop::{ActiveEventLoop, ControlFlow, EventLoop},
-    window::WindowId,
-};
-
-const CFG_PATH: &str = "config.toml";
+use std::{fs, io};
+use tracing::{error, level_filters::LevelFilter};
+use tracing_subscriber::EnvFilter;
+use winit::event_loop::EventLoop;
 
 #[global_allocator]
 static GLOBAL: MiMalloc = MiMalloc;
@@ -27,54 +25,44 @@ struct Args {
     program_path: String,
 }
 
-struct WindowManager();
+fn init_tracing() {
+    let filter = EnvFilter::builder()
+        .with_default_directive(LevelFilter::WARN.into())
+        .from_env_lossy();
 
-impl ApplicationHandler for WindowManager {
-    fn resumed(&mut self, event_loop: &ActiveEventLoop) {
-        todo!()
-    }
+    tracing_subscriber::fmt()
+        .with_writer(io::stderr)
+        .with_env_filter(filter)
+        .init();
+}
 
-    fn window_event(
-        &mut self,
-        event_loop: &ActiveEventLoop,
-        window_id: WindowId,
-        event: WindowEvent,
-    ) {
-        todo!()
-    }
+fn run() -> Result<()> {
+    let args = Args::parse();
+
+    let cfg = Config::parse()?;
+
+    let program = match fs::read(&args.program_path) {
+        Ok(p) => p,
+        Err(e) => bail!("Failed to read program file at {}: {e}", args.program_path),
+    };
+
+    let emu = Emulator::new(cfg.core, &program)?;
+
+    let mut app = App::new(cfg.runtime, emu);
+
+    let event_loop = EventLoop::with_user_event()
+        .build()
+        .map_err(|e| anyhow!("Event loop creation failed: {e}"))?;
+
+    event_loop
+        .run_app(&mut app)
+        .map_err(|e| anyhow!("Event loop error occurred: {e}"))
 }
 
 fn main() {
-    let subscriber = FmtSubscriber::new();
-    subscriber::set_global_default(subscriber).unwrap();
+    init_tracing();
 
-    let args = Args::parse();
-
-    let Ok(raw_config) = fs::read_to_string(CFG_PATH) else {
-        error!("Could not read config.toml at {CFG_PATH}");
-        return;
-    };
-
-    let Ok(program) = fs::read(&args.program_path) else {
-        error!("Could not find valid program at {}.", args.program_path);
-        return;
-    };
-
-    let mut window_manager = WindowManager();
-
-    let event_loop = EventLoop::new().expect("Failed to create event loop.");
-
-    event_loop.set_control_flow(ControlFlow::Poll);
-
-    if let Err(e) = event_loop.run_app(&mut window_manager) {
-        error!("Window manager event loop failed ({e}).");
+    if let Err(e) = run() {
+        error!("{e}");
     }
-
-    let emu = match Emulator::new(&raw_config, &program) {
-        Ok(e) => e,
-        Err(e) => {
-            error!("{e}");
-            return;
-        }
-    };
 }

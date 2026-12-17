@@ -1,3 +1,4 @@
+use crate::arb_int::{U4, U12};
 use derive_more::Deref;
 
 #[derive(Clone, Copy, Debug, Deref, Eq, Hash, PartialEq)]
@@ -8,27 +9,27 @@ impl Opcode {
         Self((u16::from(high) << 8) | u16::from(low))
     }
 
-    pub fn addr(self) -> u16 {
-        *self & 0x0FFF
+    pub fn addr(self) -> U12 {
+        U12::new(*self & 0x0FFF).expect("valid")
     }
 
     pub fn kk(self) -> u8 {
         (*self & 0x00FF) as u8
     }
 
-    pub fn s(self) -> u8 {
-        ((*self & 0xF000) >> 12) as u8
+    pub fn s(self) -> U4 {
+        U4::new(((*self & 0xF000) >> 12) as u8).expect("valid")
     }
 
-    pub fn x(self) -> u8 {
-        ((*self & 0x0F00) >> 8) as u8
+    pub fn x(self) -> U4 {
+        U4::new(((*self & 0x0F00) >> 8) as u8).expect("valid")
     }
 
-    pub fn y(self) -> u8 {
-        ((*self & 0x00F0) >> 4) as u8
+    pub fn y(self) -> U4 {
+        U4::new(((*self & 0x00F0) >> 4) as u8).expect("valid")
     }
 
-    pub fn n(self) -> u8 {
-        (*self & 0x000F) as u8
+    pub fn n(self) -> U4 {
+        U4::new((*self & 0x000F) as u8).expect("valid")
     }
 }

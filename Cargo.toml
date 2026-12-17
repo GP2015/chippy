@@ -8,7 +8,10 @@ edition = "2024"
 [workspace.lints.clippy]
 pedantic = "warn"
 nursery = "warn"
+missing_asserts_for_indexing = "warn"
 todo = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
 
 [workspace.dependencies]
 anyhow = "1.0.105"
@@ -16,14 +19,15 @@ clap = { version = "4.6.10", features = ["derive"] }
 emucore = { path = "emucore" }
 derive_more = { version = "2.1.1", features = ["deref", "deref_mut"] }
 fastrand = "2.5.0"
+log = "0.4.35"
 mimalloc = "0.1.52"
 rodio = "0.23.0"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_with = "3.25.0"
 softbuffer = "0.4.8"
 toml = "1.2.3"
-tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", features = [
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = [
     "env-filter",
     "parking_lot",
 ] }

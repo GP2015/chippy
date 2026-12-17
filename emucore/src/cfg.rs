@@ -23,8 +23,6 @@ pub struct CpuConfig {
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, PartialEq)]
 pub struct GpuConfig {
-    pub horizontal_resolution: u32,
-    pub vertical_resolution: u32,
     pub wrap_sprite_positions: bool,
     pub wrap_sprite_pixels: bool,
 }
@@ -33,6 +31,6 @@ pub struct GpuConfig {
 #[derive(Clone, Copy, Debug, Deserialize, Eq, Hash, PartialEq)]
 pub struct RamConfig {
     pub font_starting_address: u16,
-    #[serde_as(as = "[_; 80]")]
-    pub font_data: [u8; 80],
+    #[serde_as(as = "[[_; 5]; 16]")]
+    pub font_data: [[u8; 5]; 16],
 }

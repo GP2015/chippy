@@ -1,106 +1,5 @@
-# --- CPU settings ---
-[cpu]
-
-# The number of instructions to execute per second.
-# This must be a 64-bit floating-point value, greater than 0.
-# Any value works, but 700 is often recommended.
-instructions_per_second = 700
-
-# Whether to reset the flag register (VF) when performing bitwise operations.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-reset_flag_for_bitwise_operations = false
-
-# Whether to use the new shift instruction definition or not.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-use_new_shift_instruction = false
-
-# Whether to use the new jump instruction definition or not.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-use_new_jump_instruction = false
-
-# Whether to set the overflow flag (VF) high when the index register goes beyond the addressable range.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-# This rarely matters, but is sometimes required (if so, set this to true).
-set_flag_for_index_overflow = true
-
-# Whether to increment the index register as multiple bytes are read at once.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-move_index_with_reads = false
-
-# Whether to limit the number of draws to one per frame.
-# If true, then the CPU will wait until a render occurs before drawing the next sprite.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-limit_to_one_draw_per_frame = false
-
-# Whether to allow the program counter to overflow.
-# This must be a boolean value (true or false).
-# Doesn't matter either way to most programs.
-allow_program_counter_overflow = true
-
-# Whether to use true randomness for the random instruction (i.e. seeds to a random value each time).
-# This must be a boolean value (true or false).
-# Setting this to true will cause a different output each time.
-use_true_randomness = false
-
-# The seed for the randomness function.
-# Only applicable if not using true randomness (i.e. use_true_randomness = false).
-# This must be a 64-bit unsigned integer value.
-fake_randomness_seed = 0
-
-# Whether to allow the index register to overflow.
-# This must be a boolean value (true or false).
-# Doesn't matter either way to most programs.
-allow_index_register_overflow = true
-
-
-# --- Graphics settings ---
-[gpu]
-
-# The different colors used by the renderer.
-# Specifies the color of the following:
-# - active pixels (i.e. pixels that are on)
-# - inactive pixels (i.e. pixels that are off)
-# - the screen border (i.e. anything outside the game area).
-# These must be unsigned 32-bit integers, with a max value of 0xFFFFFF.
-# Splitting one integer into 4 bytes, each byte has the following function:
-# - Highest byte: Must be 0
-# - Second byte:  Red channel
-# - Third byte:   Green channel
-# - Lowest byte:  Blue channel
-pixel_color_when_active = 0xFFFFFF
-pixel_color_when_inactive = 0x000000
-screen_border_color = 0x777777
-
-# The amount of pixels on the horizontal & vertical axis.
-# This is overridden when using any preset other than "Custom".
-# These must be unsigned integer values.
-# Some common resolutions (notated horizontal x vertical):
-# - 64x32 (used in the original CHIP-8)
-# - 64x48 (used in the ETI 660)
-# - 128x64 (used in the SUPER-CHIP-8)
-horizontal_resolution = 64
-vertical_resolution = 32
-
-# Whether to wrap sprite positions around to the other side of the screen when drawing at invalid locations.
-# Note that this wraps the sprite positions, not the individual pixels of the sprites.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-wrap_sprite_positions = true
-
-# Whether to wrap sprite pixels around to the other side of the screen when drawing off-screen pixels.
-# This is overridden when using any preset other than "Custom".
-# This must be a boolean value (true or false).
-wrap_sprite_pixels = true
-
-
-# --- Input Settings ---
-[input]
+# --- Runtime settings ---
+[runtime]
 
 # The keybindings for each of the 16 inputs.
 # These are ordered by the original keypad's hexadecimal naming convention.
@@ -123,118 +22,33 @@ key_bindings = [
     "v",
 ]
 
+# The number of instructions to execute per second.
+# This must be a 64-bit floating point value.
+# Any value works, but 700 is often recommended.
+instructions_per_second = 7000.0
 
-# --- RAM settings ---
-[ram]
-
-# Whether to allow the stack to overflow or not.
-# This must be a boolean value (true or false).
-# Doesn't matter either way to most programs.
-allow_stack_overflow = true
-
-# Whether to allow memory reads and writes to overflow.
-# This must be a boolean value (true or false).
-# Doesn't matter either way to most programs.
-allow_heap_overflow = true
-
-# The index that the font data begins at, on the heap.
-# This must be a 16-bit unsigned integer value, no greater than 0xFB0. 
-# Any number from 0x0 to 0x1b0 (inclusive) is fine, but above that could cause issues in some programs.
-font_starting_address = 0x50
-
-# Byte representation of all the hexadecimal numbers.
-# Each number has 5 bytes associated with it.
-# This must be an array of 80 different 8-bit unsigned integer values.
-font_data = [
-    0xf0,
-    0x90,
-    0x90,
-    0x90,
-    0xf0, # 0
-    0x20,
-    0x60,
-    0x20,
-    0x20,
-    0x70, # 1
-    0xf0,
-    0x10,
-    0xf0,
-    0x80,
-    0xf0, # 2
-    0xf0,
-    0x10,
-    0xf0,
-    0x10,
-    0xf0, # 3
-    0x90,
-    0x90,
-    0xf0,
-    0x10,
-    0x10, # 4
-    0xf0,
-    0x80,
-    0xf0,
-    0x10,
-    0xf0, # 5
-    0xf0,
-    0x80,
-    0xf0,
-    0x90,
-    0xf0, # 6
-    0xf0,
-    0x10,
-    0x20,
-    0x40,
-    0x40, # 7
-    0xf0,
-    0x90,
-    0xf0,
-    0x90,
-    0xf0, # 8
-    0xf0,
-    0x90,
-    0xf0,
-    0x10,
-    0xf0, # 9
-    0xf0,
-    0x90,
-    0xf0,
-    0x90,
-    0x90, # a
-    0xe0,
-    0x90,
-    0xe0,
-    0x90,
-    0xe0, # b
-    0xf0,
-    0x80,
-    0x80,
-    0x80,
-    0xf0, # c
-    0xe0,
-    0x90,
-    0x90,
-    0x90,
-    0xe0, # d
-    0xf0,
-    0x80,
-    0xf0,
-    0x80,
-    0xf0, # e
-    0xf0,
-    0x80,
-    0xf0,
-    0x80,
-    0x80, # f
-]
+# The different colors used by the renderer.
+# Specifies the color of the following:
+# - active pixels (i.e. pixels that are on)
+# - inactive pixels (i.e. pixels that are off)
+# - the screen border (i.e. anything outside the game area).
+# These must be unsigned 32-bit integers, with a max value of 0xFFFFFF.
+# Splitting one integer into 4 bytes, each byte has the following function:
+# - Highest byte: Must be 0
+# - Second byte:  Red channel
+# - Third byte:   Green channel
+# - Lowest byte:  Blue channel
+pixel_color_when_active = 0xFFFFFF
+pixel_color_when_inactive = 0x000000
+screen_border_color = 0x777777
 
 
-# --- Sound Timer Settings ---
-[sound_timer]
+# --- Audio settings ---
+[runtime.audio]
 
 # The frequency of the outputted audio tone.
-# This must be a 16-bit unsigned integer value.
-tone_frequency = 440
+# This must be a 32-bit floating-point value.
+tone_frequency = 440.0
 
 # The waveform shape of the outputted audio tone.
 # This must be one of the Strings below:
@@ -243,3 +57,83 @@ tone_frequency = 440
 # "triangle": a triangle wave
 # "sawtooth": a sawtooth wave
 tone_waveform = "sine"
+
+
+# --- CPU settings ---
+[core.cpu]
+
+# Whether to reset the flag register (VF) when performing bitwise operations.
+# This must be a boolean value (true or false).
+reset_flag_for_bitwise_operations = true
+
+# Whether to use the new shift instruction definition or not.
+# This must be a boolean value (true or false).
+use_new_shift_instruction = false
+
+# Whether to use the new jump instruction definition or not.
+# This must be a boolean value (true or false).
+use_new_jump_instruction = false
+
+# Whether to set the overflow flag (VF) high when the index register goes beyond the addressable range.
+# This must be a boolean value (true or false).
+# This rarely matters, but is sometimes required (if so, set this to true).
+set_flag_for_index_overflow = true
+
+# Whether to increment the index register as multiple bytes are read at once.
+# This must be a boolean value (true or false).
+move_index_with_reads = true
+
+# Whether to use true randomness for the random instruction (i.e. seeds to a random value each time).
+# This must be a boolean value (true or false).
+# Setting this to true will cause a different output each time.
+use_true_randomness = false
+
+# The seed for the randomness function.
+# Only applicable if not using true randomness (i.e. use_true_randomness = false).
+# This must be a 64-bit unsigned integer value.
+fake_randomness_seed = 0
+
+
+# --- Graphics settings ---
+[core.gpu]
+
+# Whether to wrap sprite positions around to the other side of the screen when drawing at invalid locations.
+# Note that this wraps the sprite positions, not the individual pixels of the sprites.
+# This must be a boolean value (true or false).
+wrap_sprite_positions = true
+
+# Whether to wrap sprite pixels around to the other side of the screen when drawing off-screen pixels.
+# This must be a boolean value (true or false).
+wrap_sprite_pixels = false
+
+
+# --- RAM settings ---
+[core.ram]
+
+# The index that the font data begins at, on the heap.
+# This must be a 16-bit unsigned integer value, no greater than 0xFB0. 
+# Any number from 0x0 to 0x1b0 (inclusive) is fine, but above that could cause issues in some programs.
+font_starting_address = 0x50
+
+
+# Byte representation of all the hexadecimal numbers.
+# Each number has 5 bytes associated with it.
+# This must be an array of 80 different 8-bit unsigned integer values.
+font_data = [
+    [0xf0, 0x90, 0x90, 0x90, 0xf0], # 0
+    [0x20, 0x60, 0x20, 0x20, 0x70], # 1
+    [0xf0, 0x10, 0xf0, 0x80, 0xf0], # 2
+    [0xf0, 0x10, 0xf0, 0x10, 0xf0], # 3
+    [0x90, 0x90, 0xf0, 0x10, 0x10], # 4
+    [0xf0, 0x80, 0xf0, 0x10, 0xf0], # 5
+    [0xf0, 0x80, 0xf0, 0x90, 0xf0], # 6
+    [0xf0, 0x10, 0x20, 0x40, 0x40], # 7
+    [0xf0, 0x90, 0xf0, 0x90, 0xf0], # 8
+    [0xf0, 0x90, 0xf0, 0x10, 0xf0], # 9
+    [0xf0, 0x90, 0xf0, 0x90, 0x90], # a
+    [0xe0, 0x90, 0xe0, 0x90, 0xe0], # b
+    [0xf0, 0x80, 0x80, 0x80, 0xf0], # c
+    [0xe0, 0x90, 0x90, 0x90, 0xe0], # d
+    [0xf0, 0x80, 0xf0, 0x80, 0xf0], # e
+    [0xf0, 0x80, 0xf0, 0x80, 0x80], # f
+]

@@ -3,3 +3,9 @@ run test:
 
 run-dbg test:
     cargo run -- {{test}}
+
+clean:
+    cargo clean
+
+update:
+    cargo upgrade -i && cargo update

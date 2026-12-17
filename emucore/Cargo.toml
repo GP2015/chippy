@@ -10,5 +10,6 @@ workspace = true
 anyhow.workspace = true
 derive_more.workspace = true
 fastrand.workspace = true
+log.workspace = true
 serde.workspace = true
 serde_with.workspace = true
